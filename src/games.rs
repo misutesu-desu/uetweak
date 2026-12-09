@@ -71,9 +71,9 @@ pub fn steam_libraries() -> Vec<PathBuf> {
     let Some(steam) = steam_root() else { return Vec::new() };
     let mut libs = vec![steam.clone()];
     let vdf_path = steam.join("steamapps").join("libraryfolders.vdf");
-    if let Ok(text) = fs::read_to_string(vdf_path) {
-        if let Ok(root) = vdf::parse(&text) {
-            if let Some(folders) = root.get("libraryfolders") {
+    if let Ok(text) = fs::read_to_string(vdf_path)
+        && let Ok(root) = vdf::parse(&text)
+            && let Some(folders) = root.get("libraryfolders") {
                 for (_, lib) in folders.children() {
                     if let Some(p) = lib.str("path") {
                         let p = PathBuf::from(p);
@@ -83,8 +83,6 @@ pub fn steam_libraries() -> Vec<PathBuf> {
                     }
                 }
             }
-        }
-    }
     libs
 }
 

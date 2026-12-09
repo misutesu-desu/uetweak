@@ -52,11 +52,10 @@ pub fn applied(text: &str) -> Vec<(String, String)> {
             inside = true;
         } else if t == END {
             inside = false;
-        } else if inside {
-            if let Some((k, v)) = t.split_once('=') {
+        } else if inside
+            && let Some((k, v)) = t.split_once('=') {
                 out.push((k.trim().to_owned(), v.trim().to_owned()));
             }
-        }
     }
     out
 }
