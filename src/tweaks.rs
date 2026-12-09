@@ -108,10 +108,6 @@ pub const TWEAKS: &[Tweak] = &[
     },
 ];
 
-pub fn by_id(id: &str) -> Option<&'static Tweak> {
-    TWEAKS.iter().find(|t| t.id == id)
-}
-
 /// Cvars for a set of enabled tweaks, in catalog order.
 pub fn cvars_for(enabled: &[&str]) -> Vec<(String, String)> {
     TWEAKS
@@ -162,6 +158,5 @@ mod tests {
     fn detect_inverts_cvars_for() {
         let on = ["motion_blur", "sharpen"];
         assert_eq!(detect(&cvars_for(&on)), on);
-        assert!(by_id("film_grain").is_some());
     }
 }
