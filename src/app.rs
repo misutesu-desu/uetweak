@@ -349,10 +349,13 @@ mod shots {
         }
     }
 
-    fn sample(config: &Path) -> App {
+    // Nothing is read from this path, it only has to look like a player's config folder.
+    const SAMPLE_CONFIG: &str = r"C:\Users\Player\AppData\Local\PUKEY_GODDESS_SHOT_TRICK\Saved\Config\Windows";
+
+    fn sample() -> App {
         let mut ready = Entry {
             game: game("PUKEY GODDESS SHOT TRICK", Store::Steam),
-            config: Some(config.to_path_buf()),
+            config: Some(PathBuf::from(SAMPLE_CONFIG)),
             applied: ["film_grain", "chromatic_aberration", "motion_blur", "pso_cache"].into(),
             pending: BTreeSet::new(),
             read_error: None,
@@ -367,7 +370,7 @@ mod shots {
             read_error: None,
         };
         let long = Entry {
-            game: game("Satisfactory Experimental Build With A Long Folder Name", Store::Manual),
+            game: game("A game added by folder, with a name too long for the list", Store::Manual),
             config: None,
             applied: BTreeSet::new(),
             pending: BTreeSet::new(),
@@ -392,13 +395,12 @@ mod shots {
     #[test]
     #[ignore]
     fn main_window() {
-        let tmp = tempfile::tempdir().unwrap();
-        shoot(sample(tmp.path()), egui::Theme::Dark, "main-dark");
-        shoot(sample(tmp.path()), egui::Theme::Light, "main-light");
-        let mut empty_cfg = sample(tmp.path());
+        shoot(sample(), egui::Theme::Dark, "main-dark");
+        shoot(sample(), egui::Theme::Light, "main-light");
+        let mut empty_cfg = sample();
         empty_cfg.selected = 0;
         shoot(empty_cfg, egui::Theme::Dark, "not-run-yet-dark");
-        let mut confirm = sample(tmp.path());
+        let mut confirm = sample();
         confirm.confirm_revert = true;
         shoot(confirm, egui::Theme::Dark, "confirm-revert-dark");
     }
