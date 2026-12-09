@@ -2,6 +2,9 @@
 name = "uetweak"
 version = "0.1.0"
 edition = "2024"
+license = "GPL-3.0-only"
+description = "Turns off film grain, motion blur and other post-processing in Unreal Engine games"
+repository = "https://github.com/misutesu-desu/uetweak"
 
 [dependencies]
 dirs = "7.0.0"
