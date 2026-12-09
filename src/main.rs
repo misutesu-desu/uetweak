@@ -1,0 +1,3 @@
+mod vdf;
+
+fn main() {}
