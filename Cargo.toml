@@ -15,3 +15,9 @@ winreg = "0.56.0"
 egui_kittest = { version = "0.38", features = ["wgpu", "snapshot"] }
 tempfile = "3.27.0"
 
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
